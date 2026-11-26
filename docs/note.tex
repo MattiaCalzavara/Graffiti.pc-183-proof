@@ -11,12 +11,16 @@
 \DeclareMathOperator{\rad}{rad}
 \DeclareMathOperator{\ecc}{ecc}
 \title{Spanning-tree leaves, induced bipartite subgraphs,\\and the radius of the graph square}
-\author{Mattia Calzavara}
-\date{November 26, 2026}
+\author{Mattia Calzavara\thanks{Contact: \href{mailto:mattia.calzavara.2@studenti.unipd.it}{\texttt{mattia.calzavara.2@studenti.unipd.it}}.}}
+\date{November 27, 2026 \quad\textnormal{\small Preprint v1.1 (awaiting peer review)}}
 \begin{document}
 \maketitle
 \begin{abstract}
 We prove Conjecture 183 of Graffiti.pc. The maximum number of leaves in a spanning tree of a connected graph, plus the largest order of an induced bipartite subgraph, bounds from below the maximum degree of its square plus twice the radius of its square. An extension lemma for connected dominating sets reduces a possible failure to a claw-free graph with a dominating induced odd cycle. Encoding the neighborhoods on this cycle by pairs of polygon vertices rules out the remaining case. The general inequality has been formalized in Lean~4.
+\smallskip
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 05C35, secondary 05C05, 05C69.\par
+\noindent\textit{Keywords.} Connected domination, maximum leaf number, induced bipartite subgraphs, claw-free graphs, graph squares.
 \end{abstract}
 
 \section{Introduction and main result}
@@ -27,7 +31,9 @@ For every connected graph $G$ on $n\ge2$ vertices,
  \Ls(G)+b(G)\ \ge\ \Delta(G^2)+2\rad(G^2).
 \]
 \end{theorem}
-The conjecture was announced in 2005 in \emph{Written on the Wall II}~\cite{catalog}. DeLaVi\~na and Waller~\cite[Theorems 4 and 5]{dw} established the lower bound $n+1$ on the left and a stronger bound in the presence of an induced claw. A public computational note~\cite{signal} identified the residual relation $q=2r-3$, where $r=\rad(G^2)$ and $q=n-1-\Delta(G^2)$. We show that a counterexample in this range would have a dominating induced cycle whose possible neighborhoods force incompatible distance conditions. Equality occurs already on $C_6$, where the two sides are $2+6$ and $4+2\cdot2$.
+DeLaVi\~na's catalogue~\cite{catalog} records the conjecture on August 8, 2005. DeLaVi\~na and Waller~\cite[Theorems 4 and 5]{dw} proved $\Ls+b\ge n+1$ and, in particular, $\Ls+b\ge n+2$ when $G$ contains an induced claw. Write $r=\rad(G^2)$ and $q=n-1-\Delta(G^2)$. Mehta~\cite{signal} observed that failure requires both $q=2r-3$ and $\Ls+b=n+1$. A subsequent reduction~\cite{core} singles out a claw-free core with one vertex in the third distance layer and no vertex beyond it.
+
+Here we apply the radius condition in the original graph to force $r=2$ without pruning. A connected-domination extension lemma then forces a dominating induced odd cycle. Its neighborhood encoding yields a contradiction in either case. A present diagonal gives a vertex of eccentricity at most two, while in the absence of diagonals every vertex has at least two vertices beyond distance two. Section~5 describes the Lean proof for arbitrary finite order. Equality occurs on $C_6$. Its spanning trees are paths, the entire cycle is bipartite, and its square is $K_6$ minus a perfect matching. Thus the two sides are $2+6$ and $4+2\cdot2$.
 
 \section{Encoding neighborhoods on an induced cycle}\label{encoding}
 The objects to be encoded are the intersections $N[x]\cap V(C)$, where $N[S]$ denotes the closed neighborhood of a set and $N[x]=N[\{x\}]$. A claw is an induced $K_{1,3}$. In the following lemma the maximal-path hypothesis concerns the whole graph.
@@ -41,7 +47,7 @@ Suppose $G$ is connected and claw-free, $C=c_0\cdots c_{k-1}c_0$ is an induced c
 \begin{proof}
 For $x=c_i$ take the pair $\{i,i+1\}$. Suppose $x$ is outside $C$ and touches it. Its neighbors on $C$ cannot lie in a single consecutive pair. Indeed, delete one member of that pair so that precisely one neighbor remains. This neighbor is an end of the resulting path, and appending $x$ gives an induced path of order $k$.
 
-Every neighbor $c_i$ of $x$ on $C$ is accompanied by $c_{i-1}$ or $c_{i+1}$, by claw-freeness at $c_i$. At most two neighbors on $C$ are pairwise independent, by claw-freeness at $x$. The neighborhood is therefore a proper subset of the cycle. Each of its runs has length at least two. Three runs, one run of length at least five, or a run of length at least three together with a second run would supply three independent neighbors. Thus the trace consists of three consecutive vertices or of two disjoint consecutive pairs, possibly forming a single run of four. Both forms give the required representation. The pairs are unique: in a run of four the end vertices force the pairing, and in two separate runs each run forces one pair.
+Every neighbor $c_i$ of $x$ on $C$ is accompanied by $c_{i-1}$ or $c_{i+1}$, by claw-freeness at $c_i$. At most two neighbors on $C$ are pairwise independent, by claw-freeness at $x$. The neighborhood is therefore a proper subset of the cycle. Each of its runs has length at least two. Three runs, one run of length at least five, or a run of length at least three together with a second run would supply three independent neighbors. Thus the trace consists of three consecutive vertices or of two disjoint consecutive pairs, possibly forming a single run of four. Both forms give the required representation. In a run of three the two overlapping pairs are forced. In a run of four the end vertices force the pairing, and in two separate runs each run forces one pair.
 
 In either form $x$ has two nonadjacent neighbors on the cycle. A neighbor of $x$ at distance two from $C$ would complete a claw with them. If $C$ failed to dominate $G$, connectivity would give such a vertex along a shortest path to $C$.
 \end{proof}
@@ -72,7 +78,7 @@ From the first vertex after $v$ on that geodesic, vertices in the ball about $v$
 \end{equation}
 Indeed the right side of the conjectured inequality is now $n+2$, so the last equality follows by integrality. In particular $G$ is claw-free.
 
-Let $v,a,t,z$ be a geodesic to the unique far vertex $z$. Choose $w$ at distance at least three from $a$. It is distinct from $z$ and at distance exactly two from $v$, say via $c$. On $z,t,a,v,c,w$ the distance constraints exclude all chords except possibly $tc$ and $zw$. The edge $tc$ would produce a claw at $t$ with leaves $z,a,c$. In particular $z,t,a,v,c$ induce a path of order five.
+Let $v,a,t,z$ be a geodesic to the unique far vertex $z$. Choose $w$ at distance at least three from $a$. It is distinct from $z$ and at distance exactly two from $v$, say via $c$. Since $d(a,w)\ge3$, the vertex $c$ is distinct from $a,t$ and is not adjacent to $a$. On $z,t,a,v,c,w$ the two distance bounds $d(a,w)\ge3$ and $d(v,z)=3$, together with the geodesic $v,a,t,z$, exclude all chords except possibly $tc$ and $zw$. The edge $tc$ would produce a claw at $t$ with leaves $z,a,c$. In particular $z,t,a,v,c$ induce a path of order five.
 
 \subsection*{A dominating odd cycle}
 Let $P$ be a longest induced path, of order $p\ge5$. An outside vertex touching just one end and no other vertex of $P$ would extend it. If no outside vertex saw precisely both ends on $P$, its $p-2$ internal vertices would therefore dominate $N[V(P)]$. Taking $S=V(P)$ in Lemma~\ref{extend} would give $b-\gc\ge2$. Some vertex consequently closes $P$ to an induced cycle $C$ of order $k=p+1$. As in the first paragraph of the proof of Lemma~\ref{trace}, no outside vertex touching $C$ sees only vertices of a single consecutive pair. If $C$ were even, deleting two consecutive vertices would leave a connected set dominating $N[V(C)]$. Applying Lemma~\ref{extend} to the bipartite set $V(C)$ would again contradict~\eqref{crit}. Thus $k$ is odd and $k\ge7$. Lemma~\ref{trace} applies. Deleting one cycle vertex leaves an induced bipartite path, so
@@ -98,7 +104,7 @@ A diagonal crossing $\{i,j\}$ has one endpoint strictly inside each boundary arc
 \caption{For $k=9$, removing $Q_0$ and $Q_4$ leaves the five bold sides. A representative of $\{2,6\}$ touches both surviving paths.}
 \end{figure}
 
-If any diagonal is present, then every long diagonal is present. Indeed, orient a given diagonal as $\{i,i+h\}$ with $2\le h\le(k-1)/2$. It crosses $\{i-2,i+1\}$, a diagonal of step three. Each step-three diagonal crosses its successor, so the crossing rule first gives one, then all, step-three diagonals. Every long diagonal crosses one of them.
+If any diagonal is present, then every long diagonal is present. Indeed, orient a given diagonal as $\{i,i+h\}$ with $2\le h\le(k-1)/2$. It crosses $\{i-2,i+1\}$, a diagonal of step three. Each step-three diagonal crosses its successor, so the crossing rule first gives one, then all, step-three diagonals. For a long diagonal oriented as above, the same pair $\{i-2,i+1\}$ now supplies a present step-three diagonal crossing it.
 
 Let $x$ represent a long diagonal with endpoint $i$, and let $y\ne x$ represent any pair incident with $i$. Then $xy$ is an edge. For $y\in C$ this follows from the trace of $x$. Otherwise both see $c_{i-1},c_i$. The vertex $x$ misses the two flanking vertices $c_{i-2},c_{i+1}$, and $y$ misses at least one of them since its other consecutive pair cannot contain both. If both miss $c_{i-2}$, nonadjacency of $x,y$ gives a claw at $c_{i-1}$ with leaves $c_{i-2},x,y$. If both miss $c_{i+1}$ use $c_i$ instead.
 
@@ -112,14 +118,15 @@ An edge $xy$ between groups at cyclic distance at least three, with $x\in V_i$, 
 \section{Formal verification in Lean 4}
 The accompanying \href{https://github.com/MattiaCalzavara/Graffiti.pc-183-proof}{source repository} contains the theorem \texttt{Graffiti183.conjecture183}. A graph on $n$ vertices has a symmetric, irreflexive adjacency relation on $\mathrm{Fin}\,n$. A tree is built by adjoining fresh vertices along single edges. This describes the usual finite trees, as one sees by successively deleting leaves. The bipartite number maximizes over two-colorable induced vertex sets. A separate theorem evaluates the four invariants for every connected graph of order two.
 
-The development uses Lean 4.36.0 and its standard library. From the repository root, \texttt{lake build --wfail} checks the source. The script \texttt{./verify.sh} also replays the project in a fresh kernel environment and exports both theorems with their dependencies to Nanoda. The permitted axioms are propositional extensionality, classical choice, and quotient soundness. The proof works for arbitrary finite order and uses no enumeration of candidate graphs.
+The \href{https://github.com/MattiaCalzavara/Graffiti.pc-183-proof/tree/6e20d7d0884d85f671de4030c2672bb865f61e1f}{audited proof revision \texttt{6e20d7d}} uses Lean 4.36.0 and its standard library. At that revision run \texttt{lake clean}, \texttt{lake build --wfail} and \texttt{./verify.sh} from the repository root. The clean build and fresh Lean kernel replay succeeded. For each theorem, \texttt{\#print axioms} reports exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. Nanoda checked the joint dependency export, accepting all 3,404 declarations. These checks establish derivability of the formal statements. The mathematical interpretation and written argument remain subject to peer review.
 
 \section{AI disclosure and acknowledgments}
 OpenAI Codex assisted in developing the mathematical argument, writing the Lean formalization, searching for counterexamples, and preparing the manuscript. Lean and Nanoda checked the formal proof. The problem originates in Ermelinda DeLaVi\~na's Graffiti.pc catalogue. The bounds of DeLaVi\~na and Waller and the public reduction cited below provided the starting point for the argument.
 
 \begin{thebibliography}{9}
-\bibitem{catalog} E.~DeLaVi\~na, \emph{Written on the Wall II: Conjectures of Graffiti.pc}, conjecture 183, announced August 8, 2005. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf\#page=107}{Catalogue, p.~107}.
+\bibitem{catalog} E.~DeLaVi\~na, \emph{Written on the Wall II: Conjectures of Graffiti.pc}, conjecture 183, announced August 8, 2005. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf\#page=107}{November 2026 catalogue, p.~107}.
 \bibitem{dw} E.~DeLaVi\~na and B.~Waller, Spanning trees with many leaves and average distance, \emph{Electronic Journal of Combinatorics} \textbf{15} (2008), R33. \href{https://doi.org/10.37236/757}{doi:10.37236/757}.
-\bibitem{signal} Kuberwastaken, \emph{WOWII 183 theorem signal}, project note in \texttt{c5-k4} (2026). \href{https://github.com/Kuberwastaken/c5-k4/blob/main/results/expansion/wowii_183_theorem_signal.md}{Project source}.
+\bibitem{signal} K.~Mehta (Kuberwastaken), \emph{WOWII 183: narrowed theorem signal, no counterexample found}, \texttt{c5-k4} project note, August 12, 2026. \href{https://github.com/Kuberwastaken/c5-k4/blob/8f88ee5bb3af50f45e67c74acedf2f33b4bc46de/results/expansion/wowii_183_theorem_signal.md}{Commit \texttt{8f88ee5}}.
+\bibitem{core} K.~Mehta (Kuberwastaken), \emph{Method v0.3 Lane P1: WOWII 183 proof extraction}, \texttt{c5-k4} project note, August 12, 2026. \href{https://github.com/Kuberwastaken/c5-k4/blob/7a28e8766c91cf18d0c13a3c5c016c3720fee7d8/results/expansion/method_v03_183_p1.md}{Commit \texttt{7a28e87}}.
 \end{thebibliography}
 \end{document}
