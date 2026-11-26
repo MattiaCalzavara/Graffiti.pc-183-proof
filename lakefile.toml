@@ -1,0 +1,6 @@
+name = "graffiti183"
+version = "0.1.0"
+defaultTargets = ["Graffiti183"]
+
+[[lean_lib]]
+name = "Graffiti183"

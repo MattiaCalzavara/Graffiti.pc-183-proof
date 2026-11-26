@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[margin=29mm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Spanning-tree leaves, induced bipartite subgraphs, and the radius of the graph square},pdfauthor={Mattia Calzavara}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Ls}{L_{\mathrm s}}
+\newcommand{\gc}{\gamma_{\mathrm c}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\ecc}{ecc}
+\title{Spanning-tree leaves, induced bipartite subgraphs,\\and the radius of the graph square}
+\author{Mattia Calzavara}
+\date{November 26, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Conjecture 183 of Graffiti.pc. The maximum number of leaves in a spanning tree of a connected graph, plus the largest order of an induced bipartite subgraph, bounds from below the maximum degree of its square plus twice the radius of its square. An extension lemma for connected dominating sets reduces a possible failure to a claw-free graph with a dominating induced odd cycle. Encoding the neighborhoods on this cycle by pairs of polygon vertices rules out the remaining case. The general inequality has been formalized in Lean~4.
+\end{abstract}
+
+\section{Introduction and main result}
+All graphs are finite, simple and undirected. Write $\Ls(G)$ for the largest number of leaves in a spanning tree of $G$, and $b(G)$ for the largest number of vertices in an induced bipartite subgraph. The square $G^2$ joins distinct vertices at distance at most two in $G$. Write $\Delta$ for maximum degree and $\rad$ for the minimum eccentricity.
+\begin{theorem}[Graffiti.pc 183]\label{main}
+For every connected graph $G$ on $n\ge2$ vertices,
+\[
+ \Ls(G)+b(G)\ \ge\ \Delta(G^2)+2\rad(G^2).
+\]
+\end{theorem}
+The conjecture was announced in 2005 in \emph{Written on the Wall II}~\cite{catalog}. DeLaVi\~na and Waller~\cite[Theorems 4 and 5]{dw} established the lower bound $n+1$ on the left and a stronger bound in the presence of an induced claw. A public computational note~\cite{signal} identified the residual relation $q=2r-3$, where $r=\rad(G^2)$ and $q=n-1-\Delta(G^2)$. We show that a counterexample in this range would have a dominating induced cycle whose possible neighborhoods force incompatible distance conditions. Equality occurs already on $C_6$, where the two sides are $2+6$ and $4+2\cdot2$.
+
+\section{Encoding neighborhoods on an induced cycle}\label{encoding}
+The objects to be encoded are the intersections $N[x]\cap V(C)$, where $N[S]$ denotes the closed neighborhood of a set and $N[x]=N[\{x\}]$. A claw is an induced $K_{1,3}$. In the following lemma the maximal-path hypothesis concerns the whole graph.
+
+\begin{lemma}\label{trace}
+Suppose $G$ is connected and claw-free, $C=c_0\cdots c_{k-1}c_0$ is an induced cycle with $k\ge7$, and $G$ has no induced path on $k$ vertices. Then $C$ dominates $G$. Put $Q_i=\{c_{i-1},c_i\}$, with subscripts modulo $k$. For every vertex $x$ there are distinct $i,j$ with
+\[
+ N[x]\cap V(C)=Q_i\cup Q_j.
+\]
+\end{lemma}
+\begin{proof}
+For $x=c_i$ take the pair $\{i,i+1\}$. Suppose $x$ is outside $C$ and touches it. Its neighbors on $C$ cannot lie in a single consecutive pair. Indeed, delete one member of that pair so that precisely one neighbor remains. This neighbor is an end of the resulting path, and appending $x$ gives an induced path of order $k$.
+
+Every neighbor $c_i$ of $x$ on $C$ is accompanied by $c_{i-1}$ or $c_{i+1}$, by claw-freeness at $c_i$. At most two neighbors on $C$ are pairwise independent, by claw-freeness at $x$. The neighborhood is therefore a proper subset of the cycle. Each of its runs has length at least two. Three runs, one run of length at least five, or a run of length at least three together with a second run would supply three independent neighbors. Thus the trace consists of three consecutive vertices or of two disjoint consecutive pairs, possibly forming a single run of four. Both forms give the required representation. The pairs are unique: in a run of four the end vertices force the pairing, and in two separate runs each run forces one pair.
+
+In either form $x$ has two nonadjacent neighbors on the cycle. A neighbor of $x$ at distance two from $C$ would complete a claw with them. If $C$ failed to dominate $G$, connectivity would give such a vertex along a shortest path to $C$.
+\end{proof}
+
+Place the indices on a convex $k$-gon and label side $\{i,i+1\}$ by $c_i$. A pair of polygon vertices is \emph{present} if it represents some graph vertex as in Lemma~\ref{trace}. All polygon sides are present. A diagonal is \emph{long} if each boundary arc between its endpoints has at least three edges.
+
+\section{Extending a bipartite set and a connected set}\label{transfer}
+Write $\gc(G)$ for the minimum size of a connected dominating set. For $n\ge3$ we have $\Ls(G)=n-\gc(G)$. The internal vertices of a spanning tree form a connected dominating set. Conversely, a tree on such a set can be extended by attaching every remaining vertex as a leaf.
+
+\begin{lemma}\label{extend}
+If $S$ induces a bipartite subgraph, $D$ is nonempty and connected, and $N[S]\subseteq N[D]$, then $b(G)-\gc(G)\ge |S|-|D|$ in every connected graph $G$.
+\end{lemma}
+\begin{proof}
+Take a component $U$ outside $N[D]$ and an edge $yx$ with $x\in U$ and $y\in N[D]\setminus D$. No vertex of $U$ belongs to $S$ or has a neighbor in $S$. If $U=\{x\}$, add $x$ to $S$ and $y$ to $D$. Otherwise choose an inclusion-maximal connected induced bipartite subgraph $B$ of $U$ containing $x$ and a neighbor of $x$. Delete from a spanning tree of $B$ a leaf $t\ne x$. Add $V(B)$ to $S$ and add $\{y\}\cup(V(B)\setminus\{t\})$ to $D$.
+
+The enlarged $D$ is connected via $yx$. Every vertex of $U$ outside $B$ touching $B$ sees both colors, since otherwise its addition preserves bipartiteness and connectivity. Thus it retains a neighbor after $t$ is removed. The vertex $t$ itself retains its tree neighbor, and all neighbors outside $U$ of vertices in $U$ were already dominated. In the singleton case $y$ dominates $x$. Hence the closed-neighborhood inclusion persists, $S$ stays bipartite, $|S|-|D|$ does not decrease, and at least $x$ becomes dominated. Iteration finishes the proof.
+\end{proof}
+
+For later use we recover the two bounds from~\cite{dw}. Start from a maximal connected induced bipartite subgraph $B$ containing an edge. Removing a leaf of a spanning tree gives a connected set dominating $N[V(B)]$, by the two-color argument above. Lemma~\ref{extend} yields $b-\gc\ge1$. If there is a claw, choose $B$ to contain it and extend its three edges to a spanning tree of $B$. This tree has a vertex of degree at least three and hence at least three leaves. Removing two leaves of the same color leaves a connected set dominating $N[V(B)]$, since each outside neighbor still sees the other color. Now $b-\gc\ge2$.
+
+\section{Proof of the conjecture}
+\subsection*{The distance obstruction}
+For $K_2$ the four invariants $(\Ls,b,\Delta(G^2),\rad(G^2))$ are $(2,2,1,1)$. Assume $n\ge3$ and suppose that Theorem~\ref{main} fails. Put $r=\rad(G^2)$ and choose $v$ of maximum degree in $G^2$. Exactly $q=n-1-\Delta(G^2)$ vertices lie outside the radius-two ball about $v$ in $G$. Taking two steps at a time along a geodesic gives $d_{G^2}(u,w)=\lceil d_G(u,w)/2\rceil$, hence $r=\lceil\rad(G)/2\rceil$. The bound $\Ls+b\ge n+1$ covers $r=1$ and also $q\ge2r-2$. For $r\ge2$, a geodesic of length $\ecc_G(v)\ge2r-1$ starting at $v$ contains at least $2r-3$ vertices outside this ball. Thus $q=2r-3$, the geodesic contains all far vertices, and $\ecc_G(v)=\rad(G)=2r-1$.
+
+From the first vertex after $v$ on that geodesic, vertices in the ball about $v$ are at distance at most three and the far vertices at distance at most $2r-2$. For $r\ge3$ both bounds are smaller than $\rad(G)$. We conclude that
+\begin{equation}\label{crit}
+ r=2,\qquad \rad(G)=3,\qquad q=1,\qquad b-\gc=1 .
+\end{equation}
+Indeed the right side of the conjectured inequality is now $n+2$, so the last equality follows by integrality. In particular $G$ is claw-free.
+
+Let $v,a,t,z$ be a geodesic to the unique far vertex $z$. Choose $w$ at distance at least three from $a$. It is distinct from $z$ and at distance exactly two from $v$, say via $c$. On $z,t,a,v,c,w$ the distance constraints exclude all chords except possibly $tc$ and $zw$. The edge $tc$ would produce a claw at $t$ with leaves $z,a,c$. In particular $z,t,a,v,c$ induce a path of order five.
+
+\subsection*{A dominating odd cycle}
+Let $P$ be a longest induced path, of order $p\ge5$. An outside vertex touching just one end and no other vertex of $P$ would extend it. If no outside vertex saw precisely both ends on $P$, its $p-2$ internal vertices would therefore dominate $N[V(P)]$. Taking $S=V(P)$ in Lemma~\ref{extend} would give $b-\gc\ge2$. Some vertex consequently closes $P$ to an induced cycle $C$ of order $k=p+1$. As in the first paragraph of the proof of Lemma~\ref{trace}, no outside vertex touching $C$ sees only vertices of a single consecutive pair. If $C$ were even, deleting two consecutive vertices would leave a connected set dominating $N[V(C)]$. Applying Lemma~\ref{extend} to the bipartite set $V(C)$ would again contradict~\eqref{crit}. Thus $k$ is odd and $k\ge7$. Lemma~\ref{trace} applies. Deleting one cycle vertex leaves an induced bipartite path, so
+\begin{equation}\label{lower}
+ \gc=b-1\ge k-2.
+\end{equation}
+
+\subsection*{Crossing diagonals}
+Suppose a long diagonal $\{i,j\}$ is absent. Remove $Q_i\cup Q_j$ from $C$. The $k-4$ survivors form two nonempty paths. Each deleted vertex has a surviving cycle neighbor, since the deleted vertices form two runs of length two. An outside vertex missing both paths would have its trace inside those runs. Three consecutive vertices cannot fit there, and the only two disjoint consecutive pairs that fit are $Q_i$ and $Q_j$ themselves. This would represent the absent diagonal. Thus the survivors dominate $G$, including when one of the paths is a singleton.
+
+A diagonal crossing $\{i,j\}$ has one endpoint strictly inside each boundary arc. On each arc there are at least two internal polygon vertices, so every such vertex is incident with a surviving side. A representative of the crossing diagonal would join both surviving paths. Adding it would give a connected dominating set of size at most $k-3$, contrary to~\eqref{lower}. We have proved that any long diagonal crossing a present diagonal is present.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.82]
+\foreach \i in {0,...,8} \coordinate (p\i) at ({110-40*\i}:1.55);
+\draw[gray] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--cycle;
+\draw[very thick] (p1)--(p2)--(p3) (p5)--(p6)--(p7)--(p8);
+\draw[dashed] (p0)--(p4);
+\draw[blue,thick] (p2)--(p6);
+\foreach \i in {0,...,8}{\fill (p\i) circle (1.7pt);\node at ({110-40*\i}:1.83){\small\i};}
+\end{tikzpicture}
+\caption{For $k=9$, removing $Q_0$ and $Q_4$ leaves the five bold sides. A representative of $\{2,6\}$ touches both surviving paths.}
+\end{figure}
+
+If any diagonal is present, then every long diagonal is present. Indeed, orient a given diagonal as $\{i,i+h\}$ with $2\le h\le(k-1)/2$. It crosses $\{i-2,i+1\}$, a diagonal of step three. Each step-three diagonal crosses its successor, so the crossing rule first gives one, then all, step-three diagonals. Every long diagonal crosses one of them.
+
+Let $x$ represent a long diagonal with endpoint $i$, and let $y\ne x$ represent any pair incident with $i$. Then $xy$ is an edge. For $y\in C$ this follows from the trace of $x$. Otherwise both see $c_{i-1},c_i$. The vertex $x$ misses the two flanking vertices $c_{i-2},c_{i+1}$, and $y$ misses at least one of them since its other consecutive pair cannot contain both. If both miss $c_{i-2}$, nonadjacency of $x,y$ gives a claw at $c_{i-1}$ with leaves $c_{i-2},x,y$. If both miss $c_{i+1}$ use $c_i$ instead.
+
+Fix $c_i$ and choose one endpoint $j$ of a pair representing an arbitrary $y$. If $j=i$ or $i+1$, the trace places $y$ within one step of $c_i$. If $j=i-1$ or $i+2$, the intervening cycle side gives a route of at most two steps. Otherwise $j$ is at cyclic distance at least three from at least one of $i,i+1$, since for $k\ge7$ no node is at distance two from both. A representative of the corresponding long diagonal sees $c_i$ and is equal or adjacent to $y$ by the preceding paragraph. Thus $c_i$ has eccentricity at most two, contrary to~\eqref{crit}.
+
+\subsection*{When only sides are present}
+Let $V_i$ consist of the vertices representing side $\{i,i+1\}$, including $c_i$. Each $V_i$ is a clique. Two outside members see $c_{i-1}$ and miss $c_{i-2}$, so their nonadjacency would give a claw at $c_{i-1}$. Consecutive cliques are completely joined. Otherwise nonadjacent $x\in V_i$ and $y\in V_{i+1}$ are both outside $C$. Delete $c_i,c_{i+1}$ from $C$ and append $x,y$. Each touches just its respective end of the residual path, yielding an induced path of order $k>p$.
+
+An edge $xy$ between groups at cyclic distance at least three, with $x\in V_i$, would give a claw at $x$ with leaves $c_{i-1},c_{i+1},y$. Finally suppose $xy$ joins $V_i$ to $V_{i+2}$. From the groups $V_i,\dots,V_{i+k-3}$ take one representative each except in $V_{i+1}$, using $x,y$ at the first and third groups. The resulting $k-3$ vertices are connected via $xy$ and consecutive groups. They dominate the skipped group and both groups beyond the interval via adjacent groups. This contradicts~\eqref{lower}. Hence an edge changes the group index by at most one around the cycle. From any vertex of $V_i$, the two nonempty groups $V_{i-3}$ and $V_{i+3}$ are both out of reach in two steps. They are distinct because $k\ge7$. Applying this to $v$ contradicts $q=1$ and proves Theorem~\ref{main}.\hfill$\square$
+
+\section{Formal verification in Lean 4}
+The accompanying \href{https://github.com/MattiaCalzavara/Graffiti.pc-183-proof}{source repository} contains the theorem \texttt{Graffiti183.conjecture183}. A graph on $n$ vertices has a symmetric, irreflexive adjacency relation on $\mathrm{Fin}\,n$. A tree is built by adjoining fresh vertices along single edges. This describes the usual finite trees, as one sees by successively deleting leaves. The bipartite number maximizes over two-colorable induced vertex sets. A separate theorem evaluates the four invariants for every connected graph of order two.
+
+The development uses Lean 4.36.0 and its standard library. From the repository root, \texttt{lake build --wfail} checks the source. The script \texttt{./verify.sh} also replays the project in a fresh kernel environment and exports both theorems with their dependencies to Nanoda. The permitted axioms are propositional extensionality, classical choice, and quotient soundness. The proof works for arbitrary finite order and uses no enumeration of candidate graphs.
+
+\section{AI disclosure and acknowledgments}
+OpenAI Codex assisted in developing the mathematical argument, writing the Lean formalization, searching for counterexamples, and preparing the manuscript. Lean and Nanoda checked the formal proof. The problem originates in Ermelinda DeLaVi\~na's Graffiti.pc catalogue. The bounds of DeLaVi\~na and Waller and the public reduction cited below provided the starting point for the argument.
+
+\begin{thebibliography}{9}
+\bibitem{catalog} E.~DeLaVi\~na, \emph{Written on the Wall II: Conjectures of Graffiti.pc}, conjecture 183, announced August 8, 2005. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf\#page=107}{Catalogue, p.~107}.
+\bibitem{dw} E.~DeLaVi\~na and B.~Waller, Spanning trees with many leaves and average distance, \emph{Electronic Journal of Combinatorics} \textbf{15} (2008), R33. \href{https://doi.org/10.37236/757}{doi:10.37236/757}.
+\bibitem{signal} Kuberwastaken, \emph{WOWII 183 theorem signal}, project note in \texttt{c5-k4} (2026). \href{https://github.com/Kuberwastaken/c5-k4/blob/main/results/expansion/wowii_183_theorem_signal.md}{Project source}.
+\end{thebibliography}
+\end{document}

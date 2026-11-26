@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graffiti.pc 183 · Mattia Calzavara</title>
+<meta name="description" content="A proof of Graffiti.pc Conjecture 183 on leaves, induced bipartite subgraphs and graph squares, with a Lean 4 formalization.">
+<style>
+:root{color-scheme:light;--ink:#192b30;--green:#165c54;--line:#c6d1c9}
+*{box-sizing:border-box}body{margin:0;background:#f8f7f1;color:var(--ink);font:18px/1.6 Georgia,serif}
+main{max-width:48rem;margin:auto;padding:clamp(2rem,6vw,5rem) 1.4rem 3rem}
+header{border-top:4px solid var(--green);padding-top:1.3rem}
+.kicker,nav,footer,.by{font-family:"Source Sans 3",system-ui,sans-serif}.kicker{font-size:.8rem;letter-spacing:.09em;color:var(--green)}
+h1{font-size:clamp(2.1rem,5.3vw,3.65rem);line-height:1.05;font-weight:500;letter-spacing:-.035em;margin:1rem 0}
+.by,footer{font-size:.92rem}.eq{font-size:clamp(1.03rem,4.3vw,1.65rem);padding:1rem 0;border-block:1px solid var(--line);text-align:center}
+a{color:var(--green);text-underline-offset:.18em}nav{display:flex;flex-wrap:wrap;gap:.7rem 1.4rem;align-items:center;margin:1.5rem 0 2rem;font-size:.95rem}.paper{background:var(--green);color:white;padding:.58rem 1.1rem;text-decoration:none;border-radius:.15rem}a:focus-visible{outline:3px solid #ba560e;outline-offset:4px}
+footer{border-top:1px solid var(--line);padding-top:1rem}h2{font-size:1.4rem}
+</style>
+</head>
+<body><main><header><span class="kicker">Written on the Wall II · Conjecture 183</span>
+<h1>Spanning-tree leaves, induced bipartite subgraphs, and the radius of the graph square</h1>
+<p class="by">Mattia Calzavara · November 26, 2026</p></header>
+<nav aria-label="Research materials"><a class="paper" href="note.pdf">Read the paper (PDF)</a><a href="note.tex">LaTeX source</a><a href="https://github.com/MattiaCalzavara/Graffiti.pc-183-proof/blob/main/Graffiti183.lean">Lean theorem</a></nav>
+<p>For every finite simple connected graph <i>G</i> on at least two vertices, we prove</p>
+<p class="eq"><i>L</i><sub>s</sub>(<i>G</i>) + <i>b</i>(<i>G</i>) ≥ Δ(<i>G</i><sup>2</sup>) + 2 rad(<i>G</i><sup>2</sup>).</p>
+<p>The two terms on the left are the greatest number of leaves in a spanning tree and the largest order of an induced bipartite subgraph. On the right, both the maximum degree and the radius belong to the graph square. The six-cycle attains equality.</p>
+<h2>Proof and verification</h2>
+<p>A hypothetical counterexample contains a dominating induced odd cycle. The proof encodes neighborhoods on this cycle by polygon sides and diagonals, then uses crossing diagonals to rule out the remaining distance profile.</p>
+<p>The <a href="https://github.com/MattiaCalzavara/Graffiti.pc-183-proof">source repository</a> contains the Lean 4 proof and the commands to reproduce it. The independent Nanoda checker accepted all 3,404 exported declarations. <a href="verification.txt">Read the verification output</a>.</p>
+<footer><a href="https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=107">Original conjecture (p. 107)</a> · <a href="https://github.com/MattiaCalzavara/Graffiti.pc-183-proof/blob/main/LICENSE">License</a></footer>
+</main></body></html>

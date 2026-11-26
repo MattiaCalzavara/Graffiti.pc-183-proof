@@ -1,0 +1,42 @@
+✔ [2/36] Built Graffiti183.Finite (2.8s)
+✔ [4/36] Built Graffiti183.Graph (296ms)
+✔ [6/36] Built Graffiti183.Trees (365ms)
+✔ [8/36] Built Graffiti183.Metric (400ms)
+✔ [10/36] Built Graffiti183.Domination (292ms)
+✔ [12/36] Built Graffiti183.Claws (407ms)
+✔ [14/36] Built Graffiti183.TwoVertices (289ms)
+✔ [16/36] Built Graffiti183.Critical (441ms)
+✔ [18/36] Built Graffiti183.Paths (393ms)
+✔ [20/36] Built Graffiti183.Cycles (956ms)
+✔ [22/36] Built Graffiti183.Polygon (1.3s)
+✔ [24/36] Built Graffiti183.Traces (605ms)
+✔ [26/36] Built Graffiti183.Crossings (816ms)
+✔ [28/36] Built Graffiti183.Diagonals (365ms)
+✔ [30/36] Built Graffiti183.Bags (405ms)
+✔ [32/36] Built Graffiti183.Obstruction (398ms)
+✔ [34/36] Built Graffiti183 (210ms)
+Build completed successfully (36 jobs).
+replaying Graffiti183 with --fresh
+theorem Graffiti183.conjecture183 :
+  forall {n : Nat} (G : Graffiti183.Graph n),
+  LE.le (OfNat.ofNat 2) n → Graffiti183.Graph.Connected G → LE.le
+    (HAdd.hAdd (Graffiti183.Graph.maxDegree (Graffiti183.Graph.square G))
+      (HMul.hMul (OfNat.ofNat 2) (Graffiti183.Graph.radius (Graffiti183.Graph.square G))))
+    (HAdd.hAdd (Graffiti183.Graph.leafNumber G) (Graffiti183.Graph.bipartiteNumber G)) :=
+  _
+
+theorem Graffiti183.Graph.two_vertex_invariants (G : Graffiti183.Graph (OfNat.ofNat 2))
+  (con : Graffiti183.Graph.Connected G) :
+  And (Eq (Graffiti183.Graph.leafNumber G) (OfNat.ofNat 2))
+    (And (Eq (Graffiti183.Graph.bipartiteNumber G) (OfNat.ofNat 2))
+      (And (Eq (Graffiti183.Graph.maxDegree (Graffiti183.Graph.square G)) (OfNat.ofNat 1))
+        (Eq (Graffiti183.Graph.radius (Graffiti183.Graph.square G)) (OfNat.ofNat 1)))) :=
+  _
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 3404 declarations with no errors
