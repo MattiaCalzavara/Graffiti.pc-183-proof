@@ -19,17 +19,29 @@ footer{border-top:1px solid var(--line);padding-top:1rem}h2{font-size:1.4rem}
 </head>
 <body><main><header><span class="kicker">Written on the Wall II · Conjecture 183</span>
 <h1>Spanning-tree leaves, induced bipartite subgraphs, and the radius of the graph square</h1>
-<p class="by">Mattia Calzavara · Preprint v1.1 · November 27, 2026 · Awaiting peer review</p></header>
-<nav aria-label="Research materials"><a class="paper" href="note.pdf">Read the paper (PDF)</a><a href="note.tex">LaTeX source</a><a href="https://github.com/MattiaCalzavara/Graffiti.pc-183-proof/blob/6e20d7d0884d85f671de4030c2672bb865f61e1f/Graffiti183.lean">Lean theorem</a></nav>
+<p class="by">Mattia Calzavara · Preprint v1.1 · November 27, 2026 · Not yet peer reviewed</p><nav aria-label="Research materials">
+  <a class="paper" href="./Calzavara_Graffiti183_Preprint_v1.1.pdf">
+    Read the paper (PDF)
+  </a>
+  <a href="./note.tex">
+    LaTeX source
+  </a>
+  <a href="https://github.com/MattiaCalzavara/Graffiti.pc-183-proof/blob/6e20d7d0884d85f671de4030c2672bb865f61e1f/Graffiti183.lean">
+    Lean theorem
+  </a>
+</nav>
 <p>For every finite simple connected graph <i>G</i> on at least two vertices, we prove</p>
 <p class="eq"><i>L</i><sub>s</sub>(<i>G</i>) + <i>b</i>(<i>G</i>) ≥ Δ(<i>G</i><sup>2</sup>) + 2 rad(<i>G</i><sup>2</sup>).</p>
 <p>The two terms on the left are the greatest number of leaves in a spanning tree and the largest order of an induced bipartite subgraph. On the right, both the maximum degree and the radius belong to the graph square. The six-cycle attains equality.</p>
 <h2>Proof and verification</h2>
-<p>A hypothetical counterexample contains a dominating induced odd cycle. The proof encodes neighborhoods on this cycle by polygon sides and diagonals, then uses crossing diagonals to rule out the remaining distance profile.</p>
+<p>After a series of structural reductions, a hypothetical counterexample is reduced to a claw-free graph containing a dominating induced odd cycle. The proof encodes neighborhoods on this cycle by polygon sides and diagonals, then uses crossing diagonals to rule out the remaining distance profile.</p>
 <p>On the <a href="https://github.com/MattiaCalzavara/Graffiti.pc-183-proof/tree/6e20d7d0884d85f671de4030c2672bb865f61e1f">audited proof revision</a>, Lean 4.36.0 compiled the proof and replayed it in a fresh kernel environment. Nanoda checked the 3,404 declarations exported for the main theorem and the two-vertex calculation. Each result uses exactly <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
-<p>To reproduce the check, install the pinned Lean release, then run <code>lake clean</code> and <code>./verify.sh</code> from the repository root. <a href="verification.txt">Verification transcript</a> · <a href="https://github.com/MattiaCalzavara/Graffiti.pc-183-proof#reproduce-the-formal-verification">Setup instructions</a>.</p>
+<p>To reproduce the check, install the pinned Lean release, then run <code>lake clean</code> and <code>./verify.sh</code> from the repository root.
+  <a href="./verification.txt">Verification transcript</a> ·
+  <a href="https://github.com/MattiaCalzavara/Graffiti.pc-183-proof#reproduce-the-formal-verification">Setup instructions</a>.
+</p>
 <h2>Prior work</h2>
 <p>DeLaViña and Waller proved the lower bound of <i>n</i> + 1 and a stronger bound for graphs containing an induced claw. Mehta identified the residual equality and subsequently reduced the problem to a claw-free core. The manuscript uses the radius condition in the original graph and analyzes the resulting odd cycle. <a href="https://doi.org/10.37236/757">DeLaViña and Waller (2008)</a> · <a href="https://github.com/Kuberwastaken/c5-k4/blob/8f88ee5bb3af50f45e67c74acedf2f33b4bc46de/results/expansion/wowii_183_theorem_signal.md">Mehta’s initial note</a> · <a href="https://github.com/Kuberwastaken/c5-k4/blob/7a28e8766c91cf18d0c13a3c5c016c3720fee7d8/results/expansion/method_v03_183_p1.md">Follow-up reduction</a>.</p>
-<p>Section 6 of the <a href="note.pdf#nameddest=section.6">manuscript</a> gives the author’s AI disclosure and acknowledgments.</p>
+<p>OpenAI Codex assisted with proof development, computational experiments, the Lean 4 formalization, and manuscript preparation. Further details are provided in Section 6 of the <a href="note.pdf#nameddest=section.6">manuscript</a>, together with the author's acknowledgments.</p>
 <footer><a href="https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=107">Original conjecture (p. 107)</a> · <a href="https://github.com/MattiaCalzavara/Graffiti.pc-183-proof/blob/main/LICENSE">License</a></footer>
 </main></body></html>
