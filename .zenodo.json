@@ -1,0 +1,9 @@
+{
+  "title": "Spanning-tree leaves, induced bipartite subgraphs, and the radius of the graph square",
+  "creators": [{"name": "Calzavara, Mattia"}],
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.1",
+  "description": "Preprint and accompanying Lean 4 proof of Graffiti.pc Conjecture 183 for finite simple connected graphs of order at least two. The archive includes the manuscript, LaTeX source, formalization, reproduction instructions and verification transcript.",
+  "keywords": ["extremal graph theory", "connected domination", "maximum leaf number", "induced bipartite subgraphs", "graph squares", "Lean 4"]
+}

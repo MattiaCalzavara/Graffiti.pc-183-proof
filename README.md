@@ -10,7 +10,7 @@ $$
 
 Here the left side counts the maximum number of leaves in a spanning tree and the maximum order of an induced bipartite subgraph. The maximum degree and radius on the right are both evaluated in the square. The six-cycle attains equality.
 
-[Read the paper (PDF)](docs/note.pdf) · [LaTeX source](docs/note.tex) · [Formal theorem](Graffiti183.lean) · [Verification output](docs/verification.txt) · [Audit report](AUDIT_REPORT.md) · [Version history](CHANGELOG.md)
+[Read the paper (PDF)](docs/Calzavara_Graffiti183_Preprint_v1.1.pdf) · [LaTeX source](docs/note.tex) · [Formal theorem](Graffiti183.lean) · [Verification output](docs/verification.txt) · [Audit report](AUDIT_REPORT.md) · [Version history](CHANGELOG.md)
 
 ## Proof
 
@@ -57,6 +57,6 @@ In the v1.1 checkout, run `lake env lean Audit.lean` after building to print the
 
 ## Build the paper
 
-With latexmk and a TeX installation that includes TikZ, run `cd docs && latexmk -pdf -halt-on-error note.tex`. The static site and the paper are distributed together in `docs/`. For GitHub Pages, select **Deploy from a branch → main → /docs** under **Settings → Pages**.
+With latexmk and a TeX installation that includes TikZ, run `cd docs && latexmk -pdf -halt-on-error -jobname=Calzavara_Graffiti183_Preprint_v1.1 note.tex`. The static site and the paper are distributed together in `docs/`. For GitHub Pages, select **Deploy from a branch → main → /docs** under **Settings → Pages**.
 
-The paper describes the role of OpenAI Codex in developing the argument, implementing the proof, and preparing the text. See the [original conjecture (p. 107)](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf#page=107) and the [project license](LICENSE).
+The paper describes the role of OpenAI Codex in developing the argument, implementing the proof, and preparing the text. See the [official catalogue, Conjecture 183](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/) and the [project license](LICENSE).
