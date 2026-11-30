@@ -2,6 +2,8 @@
 
 **Mattia Calzavara · Preprint v1.1 · November 27, 2026 · Awaiting peer review**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24658843.svg)](https://doi.org/10.5281/zenodo.24658843)
+
 We prove Conjecture 183 from *Written on the Wall II*. For every finite simple connected graph on at least two vertices,
 
 $$
@@ -11,6 +13,10 @@ $$
 Here the left side counts the maximum number of leaves in a spanning tree and the maximum order of an induced bipartite subgraph. The maximum degree and radius on the right are both evaluated in the square. The six-cycle attains equality.
 
 [Read the paper (PDF)](docs/Calzavara_Graffiti183_Preprint_v1.1.pdf) · [LaTeX source](docs/note.tex) · [Formal theorem](Graffiti183.lean) · [Verification output](docs/verification.txt) · [Audit report](AUDIT_REPORT.md) · [Version history](CHANGELOG.md)
+
+## Citation
+
+Calzavara, M. (2026). *Spanning-tree leaves, induced bipartite subgraphs, and the radius of the graph square* (Version 1.1) [Preprint]. Zenodo. [DOI 10.5281/zenodo.24658843](https://doi.org/10.5281/zenodo.24658843).
 
 ## Proof
 
